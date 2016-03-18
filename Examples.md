@@ -48,8 +48,8 @@ _aliv.on('browser-open', (info) => {
   // browser open called
 });
 
-_aliv.on('reload', (info) => {
-  // browser reload called
+_aliv.on('reload', () => {
+  // reload called
 });
 ```
 
