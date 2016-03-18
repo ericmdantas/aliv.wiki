@@ -29,7 +29,28 @@ $ aliv
 const Aliv = require('aliv');
 
 // start server
-new Aliv({quiet: true}).start();
+let _aliv new Aliv({quiet: true});
+_aliv.start();
+
+_aliv.on('client-connected', () => {
+  // client connected
+});
+
+_aliv.on('client-disconnected', () => {
+  // client disconnected
+});
+
+_aliv.on('file-changed', (info) => {
+  // file changed, info.path
+});
+
+_aliv.on('browser-open', (info) => {
+  // browser open called
+});
+
+_aliv.on('reload', (info) => {
+  // browser reload called
+});
 ```
 
 #### Gulp
