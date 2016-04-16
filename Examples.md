@@ -36,10 +36,6 @@ _aliv.on('client-connected', () => {
   // client connected
 });
 
-_aliv.on('client-disconnected', () => {
-  // client disconnected
-});
-
 _aliv.on('file-changed', (info) => {
   // file changed, info.path
 });
