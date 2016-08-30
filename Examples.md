@@ -49,7 +49,7 @@ _aliv.on('reload', () => {
 });
 ```
 
-#### Gulp
+#### Gulp - using aliv's watcher
 
 ```js
 "use strict";
@@ -70,5 +70,32 @@ gulp.task('default', () => {
 	setTimeout(() => {             
 		_aliv.reload();
 	}, 3000);
+});
+```
+
+#### Gulp - using gulp's watcher
+
+```js
+"use strict";
+
+const gulp = require('gulp');
+
+// pull the dependency
+const Aliv = require('aliv');
+
+// grab the instance of the server
+let _aliv = new Aliv({watch: false}); 
+
+gulp.task('reload', () => {
+  // reload the browsers
+  _aliv.reload();
+});
+
+gulp.task('default', () => {
+    // when the user runs 'gulp', we start the server  
+	_aliv.start({quiet: true, port: 1234});
+
+    // we call the 'reload' task everytime a css, js or html changes - based on gulp's implementation
+	gulp.watch(['**/*.js', '**/*.css', '**/*.html'], ['reload']);
 });
 ```
