@@ -60,13 +60,13 @@ const gulp = require('gulp');
 const Aliv = require('aliv');
 
 // grab the instance of the server
-let _aliv = new Aliv(); 
+let _aliv = new Aliv({quiet: true, port: 1234}); 
 
 gulp.task('default', () => {
     // when the user runs 'gulp', we start the server  
     // and the file changes that happen will trigger the browser
     // reload automatically
-	_aliv.start({quiet: true, port: 1234});
+	_aliv.start();
 });
 ```
 
@@ -81,7 +81,7 @@ const gulp = require('gulp');
 const Aliv = require('aliv');
 
 // grab the instance of the server
-let _aliv = new Aliv({watch: false}); 
+let _aliv = new Aliv({quiet: true, port: 1234, watch: false}); 
 
 gulp.task('reload', () => {
   // reload the browsers
@@ -90,7 +90,7 @@ gulp.task('reload', () => {
 
 gulp.task('default', () => {
     // when the user runs 'gulp', we start the server  
-	_aliv.start({quiet: true, port: 1234});
+	_aliv.start();
 
     // we call the 'reload' task everytime a css, js or html changes - based on gulp's implementation
 	gulp.watch(['**/*.js', '**/*.css', '**/*.html'], ['reload']);
