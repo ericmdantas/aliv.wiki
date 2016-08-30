@@ -92,7 +92,8 @@ gulp.task('default', () => {
     // when the user runs 'gulp', we start the server  
 	_aliv.start();
 
-    // we call the 'reload' task everytime a css, js or html changes - based on gulp's implementation
+    // we call the 'reload' task everytime a css, js or html changes
+    // based on gulp's implementation
 	gulp.watch(['**/*.js', '**/*.css', '**/*.html'], ['reload']);
 });
 ```
