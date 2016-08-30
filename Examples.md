@@ -64,12 +64,9 @@ let _aliv = new Aliv();
 
 gulp.task('default', () => {
     // when the user runs 'gulp', we start the server  
+    // and the file changes that happen will trigger the browser
+    // reload automatically
 	_aliv.start({quiet: true, port: 1234});
-
-    // we reload all the browsers after 3 seconds
-	setTimeout(() => {             
-		_aliv.reload();
-	}, 3000);
 });
 ```
 
