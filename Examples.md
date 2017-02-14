@@ -29,7 +29,7 @@ $ aliv
 const Aliv = require('aliv');
 
 // start server
-let _aliv new Aliv({quiet: true});
+let _aliv = new Aliv({quiet: true});
 _aliv.start();
 
 _aliv.on('client-connected', () => {
