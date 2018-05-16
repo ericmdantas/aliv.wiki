@@ -1,15 +1,16 @@
 ```js
 // npm i --save-dev aliv
+
 const Server = require('aliv')
 const aliv = new Server()
 
-app.use((done) => {
+aliv.use((done) => {
    console.log("hey, I'm a sync middleware :)")
    console.log("I run right before a browser reload is about to happen")
    done()
 })
 
-app.use((done) => {
+aliv.use((done) => {
    setTimeout(() => {
      console.log("And I'm an async middleware :D")
      console.log("I too run right before a browser reload is about to happen")
@@ -19,3 +20,8 @@ app.use((done) => {
 
 aliv.start()
 ```
+
+
+The key point to notice is the `done()` function. It **has** to be called so `aliv` knows when to call the next middleware. 
+
+And, yes, the order defined is the same execution order before the browser reload is called.
