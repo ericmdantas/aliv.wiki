@@ -45,3 +45,16 @@
 --redirectHttpToHttps   is false
 --insecurePort          is 80
 ```
+
+
+# .alivrc
+
+> All of the above
+
+```js
+{
+  "port": 1234,
+  "host": "my-custom-host.io",
+  // and on and on
+}
+```
