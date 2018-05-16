@@ -26,10 +26,11 @@ $ aliv
 "use strict";
 
 // pull the dependency
-const Aliv = require('aliv');
+const Server = require('aliv');
 
 // start server
-let _aliv = new Aliv({quiet: true});
+let _aliv = new Server({quiet: true});
+
 _aliv.start();
 
 _aliv.on('client-connected', () => {
@@ -49,6 +50,32 @@ _aliv.on('reload', () => {
 });
 ```
 
+#### Node module with middlewares
+
+```js
+"use strict";
+
+// pull the dependency
+const Server = require('aliv');
+
+// start server
+let _aliv = new Server({quiet: true});
+
+_aliv.use((done) => {
+   // do something
+   done()
+})
+
+_aliv.use((done) => {
+   setTimeout(() => {
+     // does something else
+     done()
+   }, 1000)
+})
+
+_aliv.start();
+```
+
 #### Gulp - using aliv's watcher
 
 ```js
@@ -57,10 +84,10 @@ _aliv.on('reload', () => {
 const gulp = require('gulp');
 
 // pull the dependency
-const Aliv = require('aliv');
+const Server = require('aliv');
 
 // grab the instance of the server
-let _aliv = new Aliv({quiet: true, port: 1234}); 
+let _aliv = new Server({quiet: true, port: 1234}); 
 
 gulp.task('default', () => {
     // when the user runs 'gulp', we start the server  
@@ -78,10 +105,10 @@ gulp.task('default', () => {
 const gulp = require('gulp');
 
 // pull the dependency
-const Aliv = require('aliv');
+const Server = require('aliv');
 
 // grab the instance of the server
-let _aliv = new Aliv({quiet: true, port: 1234, watch: false}); 
+let _aliv = new Server({quiet: true, port: 1234, watch: false}); 
 
 gulp.task('reload', () => {
   // reload the browsers
